@@ -1,0 +1,8 @@
+# macOS files
+.DS_Store
+
+# IDE / Gemini configs
+.agents/
+.gemini/
+.env*
+*.log

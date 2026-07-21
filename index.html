@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KIK Digital Champion: Inovasi UMKM - Game Edukasi Design Thinking Kewirausahaan">
+  <title>KIK DIGITAL CHAMPION: Inovasi UMKM</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Audio Toggle Button (Floating) -->
+  <button id="audio-toggle" class="audio-btn" aria-label="Mute/Unmute Suara">
+    <svg class="icon-sound-on" viewBox="0 0 24 24" width="24" height="24">
+      <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.03,19.86 21,16.28 21,12C21,7.72 18.03,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/>
+    </svg>
+    <svg class="icon-sound-off hidden" viewBox="0 0 24 24" width="24" height="24">
+      <path fill="currentColor" d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.44 14,18.71V20.77C15.39,20.45 16.66,19.78 17.74,18.87L20.73,21.86L22,20.59L4.27,3M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18.03,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.48,12.43 16.5,12.22 16.5,12Z"/>
+    </svg>
+  </button>
+
+  <!-- SPLASH SCREEN / INTRO -->
+  <div id="splash-screen" class="splash-overlay">
+    <div class="splash-card">
+      <div class="splash-badge">KIK DIGITAL CHAMPION</div>
+      <h1 class="splash-title">Inovasi UMKM</h1>
+      <p class="splash-subtitle">Bantu <strong>Warung Bakso Pak Kumis</strong> bertransformasi secara digital menggunakan alur <strong>Design Thinking</strong>!</p>
+      
+      <!-- Student Character Intro Graphic -->
+      <div class="splash-graphic-container">
+        <svg id="splash-student-svg" class="splash-graphic" viewBox="0 0 400 200" width="100%" height="200">
+          <!-- Stylized students group representation -->
+          <defs>
+            <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+            <linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fed7aa"/>
+              <stop offset="100%" stop-color="#fdbb2d"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="200" rx="20" fill="url(#sky-grad)"/>
+          
+          <!-- Background hills -->
+          <path d="M-20,200 C100,140 180,180 250,150 C320,120 380,160 420,200 Z" fill="#6ee7b7" opacity="0.6"/>
+          <path d="M-20,200 C80,160 220,130 300,160 C380,190 410,180 430,200 Z" fill="#34d399" opacity="0.8"/>
+          
+          <!-- School building simplified -->
+          <rect x="30" y="80" width="100" height="90" fill="#cbd5e1" rx="4"/>
+          <polygon points="20,80 80,40 140,80" fill="#f87171"/>
+          <rect x="70" y="120" width="20" height="50" fill="#475569"/>
+          
+          <!-- Characters (Students SMA/SMK) -->
+          <!-- Student 1 (Boy) -->
+          <g transform="translate(180, 80)">
+            <!-- Head & Hair -->
+            <ellipse cx="25" cy="25" rx="14" ry="16" fill="url(#skin)"/>
+            <path d="M10,22 C10,10 20,5 30,5 C40,5 40,15 40,22 L40,12 C40,10 10,10 10,12 Z" fill="#1e293b"/>
+            <!-- Body (Uniform white-grey) -->
+            <path d="M10,40 L40,40 L45,100 L5,100 Z" fill="#f8fafc"/> <!-- White shirt -->
+            <path d="M5,100 L45,100 L45,120 L5,120 Z" fill="#64748b"/> <!-- Grey trousers -->
+            <path d="M22,40 L28,40 L28,65 L22,65 Z" fill="#64748b"/> <!-- Tie -->
+            <!-- Hand with tablet -->
+            <rect x="30" y="55" width="20" height="15" rx="2" fill="#334155"/>
+            <rect x="33" y="58" width="14" height="9" fill="#38bdf8"/>
+          </g>
+          
+          <!-- Student 2 (Girl pointing) -->
+          <g transform="translate(250, 60)">
+            <!-- Head & Hijab/Hair -->
+            <ellipse cx="25" cy="25" rx="14" ry="16" fill="url(#skin)"/>
+            <path d="M10,25 C10,10 40,10 40,25 C40,30 35,40 25,40 C15,40 10,30 10,25 Z" fill="#38bdf8"/> <!-- Cyan Hijab -->
+            <!-- Body -->
+            <path d="M10,42 L40,42 L45,110 L5,110 Z" fill="#f8fafc"/> <!-- White shirt -->
+            <path d="M5,110 L45,110 L45,140 L5,140 Z" fill="#64748b"/> <!-- Grey skirt -->
+            <!-- Arm pointing -->
+            <path d="M35,55 L70,35 C72,34 74,36 73,38 L65,60" fill="none" stroke="url(#skin)" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          
+          <!-- Bakso Cart Miniature -->
+          <g transform="translate(320, 120)">
+            <rect x="0" y="20" width="60" height="40" fill="#3b82f6" rx="4"/>
+            <rect x="5" y="0" width="50" height="20" fill="none" stroke="#64748b" stroke-width="3"/>
+            <circle cx="15" cy="65" r="10" fill="#475569"/>
+            <circle cx="45" cy="65" r="10" fill="#475569"/>
+            <rect x="15" y="5" width="30" height="15" fill="#f1f5f9"/>
+            <text x="20" y="15" font-size="8" font-family="sans-serif" font-weight="bold" fill="#ef4444">BAKSO</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="splash-instructions">
+        <h3>Cara Bermain:</h3>
+        <ul>
+          <li>💡 Selesaikan 5 level berturut-turut untuk mempelajari alur <strong>Design Thinking</strong>.</li>
+          <li>🎯 Kumpulkan poin XP dengan menjawab pertanyaan empati dan merancang aplikasi.</li>
+          <li>🏆 Raih lencana <strong>Empathizer</strong> di tengah jalan dan lencana emas <strong>Innovator</strong> di akhir game!</li>
+        </ul>
+      </div>
+
+      <button id="btn-start-game" class="btn btn-primary btn-large ripple">Pelajari Materi & Mulai 📖</button>
+    </div>
+  </div>
+
+  <!-- MAIN GAME INTERFACE -->
+  <div id="game-wrapper" class="game-wrapper hidden">
+    
+    <!-- GAME HEADER & NAVIGATION -->
+    <header class="game-header">
+      <div class="header-logo">
+        <span class="logo-icon">🎓</span>
+        <div class="logo-text">
+          <h1>KIK DIGITAL CHAMPION</h1>
+          <span class="logo-sub">Inovasi UMKM Lokal</span>
+        </div>
+      </div>
+      
+      <!-- NAV TABS -->
+      <nav class="header-nav" role="navigation" aria-label="Navigasi Utama">
+        <button id="nav-home" class="nav-item active" data-tab="home">
+          <span class="nav-icon">🏠</span> Beranda
+        </button>
+        <button id="nav-materi" class="nav-item" data-tab="materi">
+          <span class="nav-icon">📖</span> Materi KIK
+        </button>
+        <button id="nav-levels" class="nav-item" data-tab="map">
+          <span class="nav-icon">🗺️</span> Level Peta
+        </button>
+        <button id="nav-prestasi" class="nav-item" data-tab="prestasi">
+          <span class="nav-icon">🏆</span> Prestasi
+        </button>
+      </nav>
+      
+      <!-- GAMIFICATION COUNTERS -->
+      <div class="header-counters">
+        <!-- Score XP -->
+        <div class="score-card">
+          <span class="score-label">Skor:</span>
+          <span id="score-xp" class="score-value">0 XP</span>
+        </div>
+        
+        <!-- Badges Earned -->
+        <div class="badges-card">
+          <span class="badges-label">Lencana:</span>
+          <div class="badges-list">
+            <!-- Badge 1: Empathizer -->
+            <div id="badge-empathizer" class="badge-item locked" title="Lencana Empathizer: Selesaikan Level 1-3 untuk membuktikan empati mendalam Anda pada UMKM.">
+              <span class="badge-icon">🤝</span>
+              <span class="badge-name">Empathizer</span>
+            </div>
+            <!-- Badge 2: Innovator -->
+            <div id="badge-innovator" class="badge-item locked" title="Lencana Innovator: Selesaikan seluruh level permainan dan rancang solusi digital UMKM.">
+              <span class="badge-icon">🎖️</span>
+              <span class="badge-name">Innovator</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-reset-game" class="btn btn-secondary btn-small" title="Mulai ulang game dari awal">
+          🔄 Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- ADVENTURE MAP VIEW -->
+    <main id="main-map" class="map-container">
+      
+      <!-- Interactive SVG Map Background -->
+      <svg id="adventure-map-svg" class="map-svg" viewBox="0 0 1600 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <!-- Background Gradients -->
+          <linearGradient id="sky-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#bae6fd"/> <!-- Sky light blue -->
+            <stop offset="35%" stop-color="#bae6fd"/>
+            <stop offset="60%" stop-color="#cbd5e1"/> <!-- Mountains light grey -->
+            <stop offset="100%" stop-color="#e2e8f0"/>
+          </linearGradient>
+          
+          <linearGradient id="road-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+
+          <!-- Pattern for Road Lines -->
+          <pattern id="road-dashes" width="40" height="20" patternUnits="userSpaceOnUse">
+            <line x1="5" y1="10" x2="25" y2="10" stroke="#ffffff" stroke-width="3" stroke-dasharray="10,10" opacity="0.6"/>
+          </pattern>
+          
+          <!-- Drop Shadows for Cards -->
+          <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.25"/>
+          </filter>
+          
+          <filter id="glow-active" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+
+        <!-- SKY & MOUNTAINS -->
+        <rect width="1600" height="400" fill="url(#sky-gradient)"/>
+        
+        <!-- Mountains Backdrop -->
+        <path d="M-100,400 C150,220 300,320 500,240 C700,160 900,280 1100,220 C1300,160 1500,290 1700,400 Z" fill="#a7f3d0" opacity="0.4"/>
+        <path d="M-100,400 C200,270 450,230 650,290 C850,350 1150,240 1350,280 C1500,310 1600,320 1700,400 Z" fill="#86efac" opacity="0.6"/>
+
+        <!-- Indonesian National Flag on a pole -->
+        <g transform="translate(1450, 180)">
+          <line x1="0" y1="0" x2="0" y2="120" stroke="#475569" stroke-width="4"/>
+          <path d="M0,0 L40,0 L40,15 L0,15 Z" fill="#ef4444"/>
+          <path d="M0,15 L40,15 L40,30 L0,30 Z" fill="#ffffff"/>
+          <circle cx="0" cy="0" r="4" fill="#ffd700"/>
+        </g>
+        
+        <!-- Indonesian Street Elements: Houses/Shops Background -->
+        <!-- Simple shop silhouettes on the horizon line (y=400) -->
+        <g opacity="0.8">
+          <!-- House 1 -->
+          <rect x="50" y="320" width="120" height="80" fill="#f1f5f9"/>
+          <polygon points="40,320 110,270 180,320" fill="#b91c1c"/>
+          <!-- Bengkel (Motorcycle Repair Shop) -->
+          <rect x="900" y="310" width="160" height="90" fill="#e2e8f0"/>
+          <polygon points="880,310 980,260 1080,310" fill="#f59e0b"/>
+          <rect x="920" y="350" width="40" height="50" fill="#475569"/>
+          <text x="975" y="340" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">BENGKEL JAYA</text>
+        </g>
+
+        <!-- LAND / GROUND -->
+        <rect y="400" width="1600" height="500" fill="#e2e8f0"/>
+        
+        <!-- STREET GRASS & PATH DECORATIONS -->
+        <!-- Green patch near Bakso stall -->
+        <path d="M-100,550 C150,550 250,450 400,450 C550,450 700,580 850,580 C1000,580 1200,480 1350,480 C1500,480 1600,520 1700,550 L1700,900 L-100,900 Z" fill="#dcfce7"/>
+        <path d="M-100,680 C300,650 600,750 900,700 C1200,650 1400,780 1700,750 L1700,900 L-100,900 Z" fill="#bbf7d0"/>
+
+        <!-- Winding Road (Path for Game Levels) -->
+        <!-- Curved road starting from Pak Kumis's shop on the left, curving up, down, up, and ending on the right -->
+        <path id="road-path-back" d="M 120,680 C 220,680 280,630 400,630 C 520,630 580,750 720,750 C 860,750 940,550 1100,550 C 1260,550 1320,650 1480,650" fill="none" stroke="#64748b" stroke-width="90" stroke-linecap="round"/>
+        <path id="road-path-front" d="M 120,680 C 220,680 280,630 400,630 C 520,630 580,750 720,750 C 860,750 940,550 1100,550 C 1260,550 1320,650 1480,650" fill="none" stroke="url(#road-gradient)" stroke-width="80" stroke-linecap="round"/>
+        
+        <!-- Road center dashed lines -->
+        <path d="M 120,680 C 220,680 280,630 400,630 C 520,630 580,750 720,750 C 860,750 940,550 1100,550 C 1260,550 1320,650 1480,650" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="25,25" opacity="0.75" stroke-linecap="round"/>
+
+        <!-- WARUNG BAKSO PAK KUMIS (VISUAL SETTING FOR LEVEL 1) -->
+        <!-- Detailed food stall drawing -->
+        <g id="bakso-warung" transform="translate(30, 410)">
+          <!-- Ground platform shadow -->
+          <ellipse cx="110" cy="220" rx="100" ry="20" fill="#94a3b8" opacity="0.6"/>
+          
+          <!-- Warung structure -->
+          <rect x="30" y="60" width="160" height="150" fill="#f8fafc" stroke="#475569" stroke-width="4" rx="4"/>
+          <!-- Window display -->
+          <rect x="40" y="70" width="60" height="70" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+          <!-- Menu board -->
+          <rect x="110" y="75" width="70" height="60" fill="#1e293b" rx="3"/>
+          <text x="120" y="92" font-family="sans-serif" font-size="8" fill="#a3e635" font-weight="bold">MENU BAKSO</text>
+          <text x="120" y="105" font-family="sans-serif" font-size="7" fill="#ffffff">- Biasa: 15K</text>
+          <text x="120" y="115" font-family="sans-serif" font-size="7" fill="#ffffff">- Spesial: 20K</text>
+          <text x="120" y="125" font-family="sans-serif" font-size="7" fill="#ffffff">- Es Teh: 5K</text>
+
+          <!-- Bakso cart/display inside window -->
+          <circle cx="55" cy="120" r="12" fill="#cbd5e1"/> <!-- Bowl -->
+          <circle cx="50" cy="115" r="4" fill="#78350f"/> <!-- Meatball -->
+          <circle cx="58" cy="114" r="4" fill="#78350f"/> <!-- Meatball -->
+          <circle cx="54" cy="118" r="4" fill="#78350f"/> <!-- Meatball -->
+
+          <!-- Roof / Awning (Orange/White Striped) -->
+          <path d="M20,60 L200,60 L180,30 L40,30 Z" fill="#ea580c"/>
+          <!-- Stripes -->
+          <polygon points="40,30 65,30 50,60 20,60" fill="#ffffff"/>
+          <polygon points="90,30 115,30 100,60 75,60" fill="#ffffff"/>
+          <polygon points="140,30 165,30 150,60 125,60" fill="#ffffff"/>
+          
+          <!-- Large Banner Name -->
+          <rect x="15" y="-10" width="190" height="35" fill="#f87171" stroke="#b91c1c" stroke-width="3" rx="4"/>
+          <text x="110" y="12" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">'WARUNG BAKSO PAK KUMIS'</text>
+
+          <!-- Pak Kumis behind the cart -->
+          <g transform="translate(65, 135)">
+            <!-- Body/Apron -->
+            <path d="M5,35 L25,35 L30,70 L0,70 Z" fill="#059669"/> <!-- Green Apron -->
+            <rect x="7" y="35" width="16" height="35" fill="#f8fafc"/>
+            <!-- Head & Mustache -->
+            <circle cx="15" cy="20" r="12" fill="#fbcfe8"/>
+            <path d="M12,24 Q15,28 18,24" stroke="#1e293b" stroke-width="3" fill="none"/> <!-- Mustache -->
+            <circle cx="11" cy="18" r="1.5" fill="#1e293b"/> <!-- Eye -->
+            <circle cx="19" cy="18" r="1.5" fill="#1e293b"/> <!-- Eye -->
+            <rect x="7" y="8" width="16" height="5" fill="#1e293b" rx="2"/> <!-- Hair/Cap -->
+          </g>
+        </g>
+
+        <!-- DECORATIONS ON THE ROAD -->
+        <!-- Motorcycle / Scoopy parked near bengkel -->
+        <g id="parked-scooter" transform="translate(1320, 520)">
+          <!-- Shadows -->
+          <ellipse cx="40" cy="65" rx="35" ry="8" fill="#475569" opacity="0.6"/>
+          <!-- Body red scooter -->
+          <circle cx="20" cy="55" r="12" fill="#ef4444"/>
+          <rect x="20" y="47" width="30" height="10" fill="#ef4444" rx="2"/>
+          <!-- Seat -->
+          <rect x="22" y="40" width="22" height="6" fill="#1e293b" rx="2"/>
+          <!-- Wheels -->
+          <circle cx="15" cy="58" r="9" fill="#1e293b"/>
+          <circle cx="15" cy="58" r="5" fill="#94a3b8"/>
+          <circle cx="50" cy="58" r="9" fill="#1e293b"/>
+          <circle cx="50" cy="58" r="5" fill="#94a3b8"/>
+          <!-- Handlebar -->
+          <line x1="17" y1="45" x2="14" y2="28" stroke="#64748b" stroke-width="4"/>
+          <circle cx="13" cy="28" r="4" fill="#ef4444"/>
+          <!-- Mirror -->
+          <circle cx="8" cy="22" r="3" fill="#cbd5e1" stroke="#64748b"/>
+        </g>
+      </svg>
+      
+      <!-- HTML LAYER OVER THE SVG: GAME LEVEL CARDS -->
+      <!-- Card 1: Jelajah Masalah -->
+      <div id="card-level-1" class="level-card level-active" style="left: 10%; top: 58%;">
+        <div class="level-badge-number">Level 1</div>
+        <div class="level-icon-wrapper cyan">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4M12,18c-2.45,0-4.5-1.57-5.2-3.74L8.7,13.8C9.17,14.9 10.3,16 12,16c1.7,0 2.83,-1.1 3.3,-2.2l1.9,0.46C16.5,16.43 14.45,18 12,18M18.78,10.66l-1.95,-0.44C16.71,9.85 16.5,9.45 16.27,9.08L17.61,7.56l-1.42,-1.42L14.73,7.57C14.39,7.35 14,7.18 13.59,7.09V5.13h-2v1.96C11.16,7.18 10.74,7.35 10.4,7.57L8.91,6.14L7.49,7.56L8.83,9.08C8.6,9.45 8.39,9.85 8.27,10.22L6.32,10.66v2h1.95c0.12,0.37 0.33,0.77 0.56,1.14l-1.34,1.52l1.42,1.42l1.48-1.43c0.34,0.22 0.73,0.39 1.14,0.48v1.96h2v-1.96c0.41,-0.09 0.8,-0.26 1.14,-0.48l1.48,1.43l1.42,-1.42l-1.34,-1.52c0.23,-0.37 0.44,-0.77 0.56,-1.14h1.95v-2Z"/>
+          </svg>
+        </div>
+        <h2 class="level-title">JELAJAH MASALAH</h2>
+        <span class="level-subtitle">(Riset & Empati)</span>
+        <div class="level-progress-container">
+          <div class="level-progress-bar" style="width: 20%;"></div>
+          <span class="level-progress-text">Progres 20%</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Definisi Tantangan -->
+      <div id="card-level-2" class="level-card level-locked" style="left: 28%; top: 48%;">
+        <div class="level-badge-number">Level 2</div>
+        <div class="level-icon-wrapper teal">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M17,3H7A2,2 0 0,0 5,5V21l7-3L19,21V5A2,2 0 0,0 17,3M17,17.97L12,15.82l-5,2.15V5H17Z"/>
+          </svg>
+        </div>
+        <h2 class="level-title">DEFINISI TANTANGAN</h2>
+        <span class="level-subtitle">(Define)</span>
+        <div class="level-progress-container">
+          <div class="level-progress-bar" style="width: 0%;"></div>
+          <span class="level-progress-text">Terkunci</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Temukan Solusi Digital -->
+      <div id="card-level-3" class="level-card level-locked" style="left: 48%; top: 42%;">
+        <div class="level-badge-number">Level 3</div>
+        <div class="level-icon-wrapper green">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M12,2A9,9 0 0,0 3,11C3,14.03 4.5,16.7 6.83,18.32L6.83,21A1,1 0 0,0 7.83,22H16.17A1,1 0 0,0 17.17,21V18.32C19.5,16.7 21,14.03 21,11A9,9 0 0,0 12,2M8.83,20V19H15.17V20H8.83M15.17,17H8.83C7.5,15.9 6.83,14.28 6.83,12.5A5.17,5.17 0 0,1 12,7.33A5.17,5.17 0 0,1 17.17,12.5C17.17,14.28 16.5,15.9 15.17,17Z"/>
+          </svg>
+        </div>
+        <h2 class="level-title">TEMUKAN SOLUSI</h2>
+        <span class="level-subtitle">(Ideate)</span>
+        <div class="level-progress-container">
+          <div class="level-progress-bar" style="width: 0%;"></div>
+          <span class="level-progress-text">Terkunci</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Buat Prototipe -->
+      <div id="card-level-4" class="level-card level-locked" style="left: 68%; top: 38%;">
+        <div class="level-badge-number">Level 4</div>
+        <div class="level-icon-wrapper emerald">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M17,2H7A2,2 0 0,0 5,4V20A2,2 0 0,0 7,22H17A2,2 0 0,0 19,20V4A2,2 0 0,0 17,2M17,18H7V6H17V18M9,8H15V10H9V8M9,12H15V14H9V12M9,15H13V17H9V15Z"/>
+          </svg>
+        </div>
+        <h2 class="level-title">BUAT PROTOTIPE</h2>
+        <span class="level-subtitle">(Prototype)</span>
+        <div class="level-progress-container">
+          <div class="level-progress-bar" style="width: 0%;"></div>
+          <span class="level-progress-text">Terkunci</span>
+        </div>
+      </div>
+
+      <!-- Card 5: Uji Coba UMKM -->
+      <div id="card-level-5" class="level-card level-locked" style="left: 85%; top: 22%;">
+        <div class="level-badge-number">Level 5</div>
+        <div class="level-icon-wrapper yellow">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M12,2C6.5,2 2,6.5 2,12C2,17.5 6.5,22 12,22C17.5,22 22,17.5 22,12C22,6.5 17.5,2 12,2M10,17L5,12L6.41,10.59L10,14.17L17.59,6.58L19,8L10,17Z"/>
+          </svg>
+        </div>
+        <h2 class="level-title">UJI COBA UMKM</h2>
+        <span class="level-subtitle">(Test)</span>
+        <div class="level-progress-container">
+          <div class="level-progress-bar" style="width: 0%;"></div>
+          <span class="level-progress-text">Terkunci</span>
+        </div>
+      </div>
+
+      <!-- HERO STUDENT CHARACTERS OVERLAY (BOTTOM RIGHT) -->
+      <!-- Visual container for students standing in front of the map, as requested -->
+      <div id="student-hero-group" class="student-hero-overlay">
+        <!-- SVG for high quality group profile -->
+        <svg viewBox="0 0 350 250" width="350" height="250" class="student-group-svg">
+          <defs>
+            <linearGradient id="uniform-blue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/>
+              <stop offset="1" stop-color="#0284c7"/>
+            </linearGradient>
+            <linearGradient id="uniform-grey" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#94a3b8"/>
+              <stop offset="1" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="skin-students" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fed7aa"/>
+              <stop offset="1" stop-color="#fbcfe8"/>
+            </linearGradient>
+          </defs>
+          
+          <!-- Shadow -->
+          <ellipse cx="175" cy="235" rx="160" ry="12" fill="#0f172a" opacity="0.3"/>
+
+          <!-- Student 1 (Boy with tablet on Left) -->
+          <g transform="translate(20, 40)">
+            <!-- Arm & Tablet -->
+            <path d="M60,110 L90,130 L100,105 Z" fill="url(#skin-students)"/>
+            <rect x="80" y="105" width="30" height="20" rx="3" fill="#1e293b" transform="rotate(15 95 115)"/>
+            <rect x="83" y="108" width="24" height="14" fill="#06b6d4" transform="rotate(15 95 115)"/>
+            
+            <!-- Torso -->
+            <path d="M15,90 L65,90 L75,190 L5,190 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M35,90 L45,90 L45,130 L35,130 Z" fill="url(#uniform-grey)"/> <!-- Tie -->
+            <!-- Face -->
+            <circle cx="40" cy="55" r="22" fill="url(#skin-students)"/>
+            <!-- Hair -->
+            <path d="M15,50 C15,30 65,30 65,50 C65,35 15,35 15,50 Z" fill="#1e293b"/>
+            <!-- Eyes & smile -->
+            <circle cx="33" cy="53" r="2" fill="#1e293b"/>
+            <circle cx="47" cy="53" r="2" fill="#1e293b"/>
+            <path d="M35,62 Q40,68 45,62" stroke="#1e293b" stroke-width="2" fill="none"/>
+          </g>
+
+          <!-- Student 2 (Girl in Hijab pointing enthusiastically - Center) -->
+          <g transform="translate(100, 10)">
+            <!-- Arm pointing UP-LEFT -->
+            <path d="M90,100 L140,40 C143,37 148,41 145,45 L110,110" fill="url(#skin-students)" stroke="#1e293b" stroke-width="1"/>
+            
+            <!-- Torso -->
+            <path d="M20,100 L75,100 L85,220 L10,220 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M43,100 L52,100 L52,145 L43,145 Z" fill="url(#uniform-grey)"/> <!-- Tie -->
+            <!-- Head & Hijab -->
+            <ellipse cx="48" cy="60" rx="25" ry="30" fill="url(#uniform-blue)"/>
+            <ellipse cx="48" cy="62" rx="16" ry="18" fill="url(#skin-students)"/>
+            <!-- Eyes & smile -->
+            <circle cx="42" cy="58" r="2" fill="#1e293b"/>
+            <circle cx="54" cy="58" r="2" fill="#1e293b"/>
+            <path d="M44,68 Q48,74 52,68" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+          </g>
+
+          <!-- Student 3 (Active Boy with laptop - Right) -->
+          <g transform="translate(190, 50)">
+            <!-- Torso -->
+            <path d="M15,80 L65,80 L75,180 L5,180 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M35,80 L45,80 L45,120 L35,120 Z" fill="url(#uniform-grey)"/> <!-- Tie -->
+            <!-- Head -->
+            <circle cx="40" cy="45" r="22" fill="url(#skin-students)"/>
+            <!-- Spiky Hair -->
+            <path d="M15,40 Q25,15 40,25 Q55,15 65,40" stroke="#1e293b" stroke-width="4" fill="#1e293b"/>
+            <!-- Eyes & smile -->
+            <circle cx="33" cy="43" r="2" fill="#1e293b"/>
+            <circle cx="47" cy="43" r="2" fill="#1e293b"/>
+            <path d="M35,52 Q40,58 45,52" stroke="#1e293b" stroke-width="2" fill="none"/>
+            <!-- Laptop holding -->
+            <rect x="50" y="100" width="40" height="25" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <line x1="50" y1="118" x2="90" y2="118" stroke="#475569" stroke-width="3"/>
+          </g>
+        </svg>
+        <div class="speech-bubble">
+          <p>Yuk, bantu digitalisasi Warung Bakso Pak Kumis! Klik <strong>Level 1</strong> untuk memulai!</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: MATERI PEMBELAJARAN (MODAL VIEWABLE AS DIALOG) -->
+    <dialog id="dialog-materi" class="modal-dialog">
+      <div class="modal-header">
+        <h2>📖 Materi: Design Thinking KIK</h2>
+        <button class="btn-close-dialog" aria-label="Tutup Dialog">×</button>
+      </div>
+      <div class="modal-body scrollable">
+        <p><strong>Design Thinking</strong> adalah metode pemecahan masalah secara kreatif yang berfokus pada kebutuhan manusia (human-centered). Dalam mata pelajaran Kreativitas dan Inovasi Kewirausahaan (KIK), Design Thinking digunakan untuk melahirkan inovasi bisnis digital.</p>
+        
+        <div class="materi-sections">
+          <div class="materi-card bg-cyan">
+            <h3>1. Empathize (Riset & Empati)</h3>
+            <p>Mendengar dan memahami secara mendalam keluh kesah pengguna target (pemilik UMKM, pelanggan) melalui wawancara dan observasi langsung, bukan berasumsi.</p>
+          </div>
+          
+          <div class="materi-card bg-teal">
+            <h3>2. Define (Definisi Tantangan)</h3>
+            <p>Mengintegrasikan data hasil wawancara, mengidentifikasi akar masalah utama, dan merumuskannya dalam bentuk pertanyaan kreatif <em>"How Might We"</em> (Bagaimana Kita Bisa).</p>
+          </div>
+          
+          <div class="materi-card bg-green">
+            <h3>3. Ideate (Temukan Solusi)</h3>
+            <p>Mengumpulkan sebanyak mungkin ide inovatif tanpa batasan, lalu memilih ide digital yang paling realistis, murah, dan berpotensi memberikan dampak terbesar (Feasibility vs Impact).</p>
+          </div>
+          
+          <div class="materi-card bg-emerald">
+            <h3>4. Prototype (Buat Prototipe)</h3>
+            <p>Memvisualisasikan ide menjadi bentuk fisik/digital sederhana (seperti wireframe UI aplikasi) agar dapat didiskusikan dengan pengguna tanpa biaya pembuatan yang mahal.</p>
+          </div>
+          
+          <div class="materi-card bg-yellow">
+            <h3>5. Test (Uji Coba)</h3>
+            <p>Membawa prototipe langsung ke pengguna (UMKM) untuk mendapatkan umpan balik objektif. Menggunakan Feedback Capture Grid guna menyaring kelebihan, kritik, pertanyaan, dan ide baru untuk perbaikan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-close-modal">Saya Mengerti 🎓</button>
+      </div>
+    </dialog>
+
+    <!-- TAB 4: PRESTASI & LENCANA (MODAL VIEWABLE AS DIALOG) -->
+    <dialog id="dialog-prestasi" class="modal-dialog">
+      <div class="modal-header">
+        <h2>🏆 Prestasi & Pencapaian Anda</h2>
+        <button class="btn-close-dialog" aria-label="Tutup Dialog">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="prestasi-summary">
+          <div class="summary-xp-large">
+            <span class="xp-val" id="prestasi-xp-val">0</span>
+            <span class="xp-unit">Total XP</span>
+          </div>
+          <div class="progress-outer">
+            <div id="prestasi-progress-bar" class="progress-inner" style="width: 0%;"></div>
+          </div>
+          <p id="prestasi-status-text">Mulailah petualangan untuk membuka lencana pertama Anda!</p>
+        </div>
+
+        <hr>
+
+        <div class="badges-showcase">
+          <!-- Badge 1 details -->
+          <div id="card-badge-empathizer" class="badge-detail-card greyed">
+            <div class="badge-detail-icon">🤝</div>
+            <div class="badge-detail-text">
+              <h3>Lencana Empathizer</h3>
+              <p>Diberikan setelah memahami masalah Pak Kumis (Level 1), menetapkan HMW (Level 2), dan menentukan ide solusi digital (Level 3).</p>
+              <span class="badge-status-tag">Terkunci</span>
+            </div>
+          </div>
+
+          <!-- Badge 2 details -->
+          <div id="card-badge-innovator" class="badge-detail-card greyed">
+            <div class="badge-detail-icon">🎖️</div>
+            <div class="badge-detail-text">
+              <h3>Lencana Innovator (Gold)</h3>
+              <p>Diberikan setelah berhasil merancang wireframe kasir digital (Level 4) dan menyortir matriks uji coba dengan pemilik UMKM (Level 5).</p>
+              <span class="badge-status-tag">Terkunci</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-close-modal">Kembali ke Peta</button>
+      </div>
+    </dialog>
+
+    <!-- LEVEL 1 PLAY DIALOG -->
+    <dialog id="dialog-level-1" class="modal-dialog gameplay-dialog">
+      <div class="modal-header bg-cyan text-white">
+        <h2>Level 1: Jelajah Masalah (Riset & Empati)</h2>
+        <button class="btn-close-dialog" aria-label="Tutup Dialog">×</button>
+      </div>
+      <div class="modal-body scrollable">
+        <div class="gameplay-grid">
+          <!-- Visual Panel -->
+          <div class="gameplay-visual">
+            <svg viewBox="0 0 400 300" width="100%" height="250">
+              <!-- Warung background inside modal -->
+              <rect width="400" height="300" rx="10" fill="#f1f5f9"/>
+              <path d="M0,230 L400,230" stroke="#cbd5e1" stroke-width="4"/>
+              
+              <!-- Bakso Bowl big illustration -->
+              <circle cx="110" cy="180" r="40" fill="#3b82f6" opacity="0.3"/>
+              <circle cx="110" cy="185" r="30" fill="#f87171"/>
+              
+              <!-- Pak Kumis Character -->
+              <g transform="translate(220, 60)">
+                <!-- Face -->
+                <circle cx="50" cy="50" r="30" fill="#fbcfe8"/>
+                <path d="M30,62 Q50,75 70,62" stroke="#1e293b" stroke-dasharray="none" stroke-width="6" fill="none"/> <!-- Big Mustache -->
+                <!-- Eyes -->
+                <circle cx="40" cy="45" r="3" fill="#1e293b"/>
+                <circle cx="60" cy="45" r="3" fill="#1e293b"/>
+                <!-- Sad eyebrow -->
+                <path d="M35,35 L45,38" stroke="#1e293b" stroke-width="2.5"/>
+                <path d="M65,35 L55,38" stroke="#1e293b" stroke-width="2.5"/>
+                <!-- Shirt -->
+                <path d="M10,80 L90,80 L100,180 L0,180 Z" fill="#059669"/>
+                <text x="50" y="120" font-family="sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">PAK KUMIS</text>
+              </g>
+
+              <!-- Student holding microphone -->
+              <g transform="translate(30, 80)">
+                <circle cx="40" cy="40" r="22" fill="#fdbb2d"/>
+                <!-- Hair -->
+                <path d="M18,35 C18,15 62,15 62,35" stroke="#1e293b" stroke-width="4" fill="none"/>
+                <!-- Shirt -->
+                <path d="M10,62 L70,62 L80,160 L0,160 Z" fill="#38bdf8"/>
+                <!-- Mic -->
+                <rect x="68" y="70" width="8" height="25" fill="#475569" rx="2"/>
+                <circle cx="72" cy="65" r="7" fill="#94a3b8"/>
+              </g>
+            </svg>
+            <div id="level-1-dialogue" class="dialogue-box">
+              <span class="character-name">Pak Kumis:</span>
+              <p class="dialogue-text">"Halo nak, selamat datang di warung bapak yang sepi ini. Silakan tanyakan apa saja yang ingin kamu ketahui tentang usaha bakso bapak."</p>
+            </div>
+          </div>
+          
+          <!-- Interaction Panel -->
+          <div class="gameplay-interact">
+            <h3>Daftar Pertanyaan Wawancara:</h3>
+            <div class="interview-questions">
+              <button class="btn btn-question" data-qid="1">
+                💬 "Selamat pagi Pak Kumis! Bagaimana tingkat penjualan bakso Bapak akhir-akhir ini?"
+              </button>
+              <button class="btn btn-question" data-qid="2">
+                💬 "Bagaimana dengan pembukuan keuangan warung bapak? Apakah tercatat rapi?"
+              </button>
+              <button class="btn btn-question" data-qid="3">
+                💬 "Apakah Bapak pernah terpikir untuk promosi menu di sosial media atau online?"
+              </button>
+            </div>
+
+            <h3 class="mt-4">Hasil Temuan Riset (Empati):</h3>
+            <ul id="level-1-findings" class="findings-list">
+              <li class="empty-finding">Belum ada temuan. Ajukan pertanyaan wawancara di atas untuk menggali empati!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-level-1-submit" class="btn btn-primary" disabled>Selesaikan Level 1 🏆</button>
+      </div>
+    </dialog>
+
+    <!-- LEVEL 2 PLAY DIALOG -->
+    <dialog id="dialog-level-2" class="modal-dialog gameplay-dialog">
+      <div class="modal-header bg-teal text-white">
+        <h2>Level 2: Definisi Tantangan (Define)</h2>
+        <button class="btn-close-dialog" aria-label="Tutup Dialog">×</button>
+      </div>
+      <div class="modal-body scrollable">
+        <p class="instruction-text">Kelompokkan sticky notes temuan wawancara di bawah ini. Klik note untuk memindahkannya ke kolom <strong>"Masalah Utama"</strong> atau abaikan jika note tersebut hanyalah <strong>"Distraksi / Bukan Masalah"</strong>.</p>
+        
+        <div class="gameplay-grid sticky-sorter-layout">
+          <!-- Sorter Columns -->
+          <div class="notes-pool-container">
+            <h3>Sticky Notes Temuan Wawancara:</h3>
+            <div id="notes-pool" class="notes-pool">
+              <!-- Dynamically populated sticky notes -->
+            </div>
+          </div>
+
+          <div class="notes-destinations">
+            <div class="dest-column" data-category="main">
+              <h3>📌 Masalah Utama UMKM (Butuh 3)</h3>
+              <div id="dest-main-problems" class="dest-zone">
+                <!-- Drop here -->
+              </div>
+            </div>
+            <div class="dest-column" data-category="distraction">
+              <h3>🗑️ Distraksi / Bukan Masalah</h3>
+              <div id="dest-distractions" class="dest-zone">
+                <!-- Drop here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="hmw-section" class="hmw-block hidden">
+          <hr>
+          <h3>Rumuskan Pernyataan Kreatif "How Might We" (HMW):</h3>
+          <p class="instruction-text">Pilih rumusan HMW yang paling tepat untuk mendasari perancangan solusi bagi Pak Kumis:</p>
+          <div class="hmw-options">
+            <label class="hmw-option-card">
+              <input type="radio" name="hmw-radio" value="wrong1">
+              <div class="option-content">
+                <strong>Opsi A:</strong> "Bagaimana kita bisa mengecat gerobak bakso Pak Kumis dengan warna merah jambu menyala agar pembeli datang?"
+              </div>
+            </label>
+            <label class="hmw-option-card">
+              <input type="radio" name="hmw-radio" value="correct">
+              <div class="option-content">
+                <strong>Opsi B:</strong> "Bagaimana kita bisa membantu Pak Kumis mengelola daftar menu, mencatat laporan keuangan otomatis, dan memperluas jangkauan pembeli online dengan metode yang mudah digunakan?"
+              </div>
+            </label>
+            <label class="hmw-option-card">
+              <input type="radio" name="hmw-radio" value="wrong2">
+              <div class="option-content">
+                <strong>Opsi C:</strong> "Bagaimana kita bisa meminta Pak Kumis kuliah jurusan Informatika agar bisa merakit database SQL-nya sendiri?"
+              </div>
+            </label>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button id="btn-level-2-submit" class="btn btn-primary" disabled>Selesaikan Level 2 🏆</button>
+      </div>
+    </dialog>
+
+    <!-- LEVEL 3 PLAY DIALOG -->
+    <dialog id="dialog-level-3" class="modal-dialog gameplay-dialog">
+      <div class="modal-header bg-green text-white">
+        <h2>Level 3: Temukan Solusi Digital (Ideate)</h2>
+        <button class="btn-close-dialog" aria-label="Tutup Dialog">×</button>
+      </div>
+      <div class="modal-body scrollable">
+        <p class="instruction-text">Dari hasil curah pendapat siswa, evaluasi dan pilihlah **2 solusi digital** yang memiliki **dampak paling besar (High Impact)** dan paling **mungkin dikerjakan (Feasible)** untuk Pak Kumis!</p>
+        
+        <div class="solution-grid">
+          <!-- Idea 1 -->
+          <div class="solution-card" data-sid="1">
+            <div class="solution-card-header">
+              <span class="sol-icon">📱</span>
+              <h3>Sistem QR Code Menu & WhatsApp Order Integrator</h3>
+            </div>
+            <div class="solution-card-body">
+              <p>Pelanggan menscan QR Code di warung untuk melihat menu digital lengkap di HP mereka. Pesanan akan otomatis terkirim ke WhatsApp Pak Kumis dalam format teks yang rapi.</p>
+              <div class="matrix-score">
+                <span class="badge bg-green-light">Kelayakan: Sangat Tinggi (Mudah dibuat)</span>
+                <span class="badge bg-blue-light">Dampak: Tinggi (Sangat membantu transaksi)</span>
+              </div>
+            </div>
+            <button class="btn btn-select-sol">Pilih Ide Ini</button>
+          </div>
+
+          <!-- Idea 2 -->
+          <div class="solution-card" data-sid="2">
+            <div class="solution-card-header">
+              <span class="sol-icon">🤖</span>
+              <h3>Robot Pelayan Otomatis Pengantar Mangkok Bakso</h3>
+            </div>
+            <div class="solution-card-body">
+              <p>Membeli robot otomatis pelayan untuk mengantarkan mangkok bakso langsung ke meja pelanggan secara mandiri menggunakan sensor inframerah.</p>
+              <div class="matrix-score">
+                <span class="badge bg-red-light">Kelayakan: Sangat Rendah (Sangat mahal & rumit)</span>
+                <span class="badge bg-orange-light">Dampak: Rendah (Kurang cocok untuk warung sempit)</span>
+              </div>
+            </div>
+            <button class="btn btn-select-sol">Pilih Ide Ini</button>
+          </div>
+
+          <!-- Idea 3 -->
+          <div class="solution-card" data-sid="3">
+            <div class="solution-card-header">
+              <span class="sol-icon">💻</span>
+              <h3>Aplikasi Kasir Digital Web Sederhana (Web POS)</h3>
+            </div>
+            <div class="solution-card-body">
+              <p>Aplikasi kasir web yang sangat ringan untuk mencatat omset harian, memantau keuntungan, dan menyimpan rekaman penjualan secara otomatis tanpa takut catatan hilang.</p>
+              <div class="matrix-score">
+                <span class="badge bg-green-light">Kelayakan: Tinggi (Bisa dibuat gratis)</span>
+                <span class="badge bg-blue-light">Dampak: Sangat Tinggi (Menyelesaikan masalah pembukuan)</span>
+              </div>
+            </div>
+            <button class="btn btn-select-sol">Pilih Ide Ini</button>
+          </div>
+
+          <!-- Idea 4 -->
+          <div class="solution-card" data-sid="4">
+            <div class="solution-card-header">
+              <span class="sol-icon">🚁</span>
+              <h3>Drone Pengantar Bakso Berkuah Panas</h3>
+            </div>
+            <div class="solution-card-body">
+              <p>Mengintegrasikan sistem drone terbang untuk mengantarkan pesanan bakso berkuah panas langsung ke rumah pembeli secara instan lewat udara.</p>
+              <div class="matrix-score">
+                <span class="badge bg-red-light">Kelayakan: Sangat Rendah (Regulasi ketat & risiko tumpah)</span>
+                <span class="badge bg-orange-light">Dampak: Rendah (Berbahaya bagi kuah panas)</span>
+              </div>
+            </div>
+            <button class="btn btn-select-sol">Pilih Ide Ini</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-level-3-submit" class="btn btn-primary" disabled>Selesaikan Level 3 🏆</button>
+      </div>
+    </dialog>
+
+    <!-- LEVEL 4 PLAY DIALOG -->
+    <dialog id="dialog-level-4" class="modal-dialog gameplay-dialog">
+      <div class="modal-header bg-emerald text-white">
+        <h2>Level 4: Buat Prototipe (Prototype)</h2>
+        <button class="btn-close-dialog" aria-label="Tutup Dialog">×</button>
+      </div>
+      <div class="modal-body scrollable">
+        <p class="instruction-text">Susun komponen antarmuka aplikasi **"KIK-KASIR"** untuk HP Pak Kumis. Klik pada komponen di sebelah kanan untuk meletakkannya di posisi yang tepat pada layar smartphone di sebelah kiri!</p>
+        
+        <div class="gameplay-grid proto-designer">
+          <!-- Left: Phone Simulator -->
+          <div class="phone-simulator">
+            <div class="phone-screen">
+              <div class="phone-status-bar">
+                <span>09:41</span>
+                <span>📶 🔋</span>
+              </div>
+              
+              <!-- Drop / Placement Zones -->
+              <div class="phone-dropzone" data-pos="top" data-expected="header">
+                <span class="zone-label">[ Letakkan Header Aplikasi ]</span>
+              </div>
+              
+              <div class="phone-dropzone" data-pos="middle" data-expected="menu">
+                <span class="zone-label">[ Letakkan Daftar Menu ]</span>
+              </div>
+              
+              <div class="phone-dropzone" data-pos="bottom" data-expected="footer">
+                <span class="zone-label">[ Letakkan Footer Keranjang & Transaksi ]</span>
+              </div>
+              
+              <div class="phone-dropzone" data-pos="settings" data-expected="admin">
+                <span class="zone-label">[ Letakkan Menu Laporan Admin ]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Component Inventory -->
+          <div class="proto-components">
+            <h3>Komponen Aplikasi KIK-KASIR:</h3>
+            
+            <div class="proto-item" data-comp="menu" draggable="true">
+              <span class="item-icon">🍜</span>
+              <div class="item-detail">
+                <h4>Daftar Menu Bakso</h4>
+                <p>Grid gambar bakso, harga (15K, 20K), & tombol tambah (+) ke keranjang.</p>
+              </div>
+            </div>
+
+            <div class="proto-item" data-comp="header" draggable="true">
+              <span class="item-icon">🏷️</span>
+              <div class="item-detail">
+                <h4>Header Warung Bakso Pak Kumis</h4>
+                <p>Judul aplikasi, logo mangkok bakso, & indikator status warung "BUKA".</p>
+              </div>
+            </div>
+
+            <div class="proto-item" data-comp="admin" draggable="true">
+              <span class="item-icon">📊</span>
+              <div class="item-detail">
+                <h4>Menu Laporan Admin & Grafik Omset</h4>
+                <p>Panel admin rahasia untuk melihat untung-rugi bulanan secara grafik.</p>
+              </div>
+            </div>
+
+            <div class="proto-item" data-comp="footer" draggable="true">
+              <span class="item-icon">💳</span>
+              <div class="item-detail">
+                <h4>Footer Keranjang Belanja & Pembayaran</h4>
+                <p>Ringkasan belanjaan, tombol checkout, & integrasi pembayaran QRIS.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-level-4-submit" class="btn btn-primary" disabled>Selesaikan Level 4 🏆</button>
+      </div>
+    </dialog>
+
+    <!-- LEVEL 5 PLAY DIALOG -->
+    <dialog id="dialog-level-5" class="modal-dialog gameplay-dialog">
+      <div class="modal-header bg-yellow text-white">
+        <h2>Level 5: Uji Coba UMKM (Test)</h2>
+        <button class="btn-close-dialog" aria-label="Tutup Dialog">×</button>
+      </div>
+      <div class="modal-body scrollable">
+        <p class="instruction-text">Pak Kumis telah mencoba aplikasi prototipe KIK-KASIR! Urutkan kutipan umpan baliknya ke dalam **Feedback Capture Grid** di bawah ini dengan mengklik kutipan umpan balik.</p>
+        
+        <!-- Feedback Items Sorter -->
+        <div class="feedback-statements-container">
+          <h3>Pernyataan Umpan Balik Pak Kumis:</h3>
+          <div id="feedback-pool" class="feedback-pool">
+            <!-- Dynamically populated statements -->
+          </div>
+        </div>
+
+        <!-- Feedback Grid 2x2 -->
+        <div class="feedback-grid-2x2">
+          <!-- Quadrant 1: + Likes -->
+          <div class="grid-quadrant" data-quadrant="like">
+            <div class="quadrant-header bg-green-light">
+              <span class="quad-icon">➕</span>
+              <h3>Hal yang Disukai</h3>
+            </div>
+            <div id="quad-like" class="quadrant-body"></div>
+          </div>
+
+          <!-- Quadrant 2: Delta Constructive Criticisms -->
+          <div class="grid-quadrant" data-quadrant="critic">
+            <div class="quadrant-header bg-orange-light">
+              <span class="quad-icon">⚠️</span>
+              <h3>Kritik Konstruktif</h3>
+            </div>
+            <div id="quad-critic" class="quadrant-body"></div>
+          </div>
+
+          <!-- Quadrant 3: ? Questions Raised -->
+          <div class="grid-quadrant" data-quadrant="question">
+            <div class="quadrant-header bg-blue-light">
+              <span class="quad-icon">❓</span>
+              <h3>Pertanyaan Baru</h3>
+            </div>
+            <div id="quad-question" class="quadrant-body"></div>
+          </div>
+
+          <!-- Quadrant 4: Idea New Suggestions -->
+          <div class="grid-quadrant" data-quadrant="idea">
+            <div class="quadrant-header bg-yellow-light">
+              <span class="quad-icon">💡</span>
+              <h3>Ide Segar</h3>
+            </div>
+            <div id="quad-idea" class="quadrant-body"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-level-5-submit" class="btn btn-primary" disabled>Selesaikan Level 5 🏆</button>
+      </div>
+    </dialog>
+
+    <!-- VICTORY SCREEN DIALOG -->
+    <dialog id="dialog-victory" class="modal-dialog victory-dialog">
+      <div class="modal-body text-center">
+        <div class="victory-trophy">🏆</div>
+        <h2 class="victory-title">Selamat! Anda KIK Digital Champion!</h2>
+        <p class="victory-subtitle">Anda telah menyelesaikan seluruh alur **Design Thinking** untuk membantu Warung Bakso Pak Kumis bertransformasi secara digital.</p>
+        
+        <!-- Input Name for Certificate -->
+        <div class="cert-input-wrapper">
+          <label for="input-player-name">Ketik Nama Anda untuk Sertifikat:</label>
+          <input type="text" id="input-player-name" class="cert-name-input" placeholder="Tulis nama lengkap Anda..." value="Siswa KIK Hebat" max="40">
+        </div>
+
+        <!-- Certificate of Achievement -->
+        <div class="certificate-box">
+          <div class="certificate-border">
+            <span class="cert-stamp">LULUS</span>
+            <h4>SERTIFIKAT KELULUSAN</h4>
+            <p class="cert-to">Diberikan Kepada:</p>
+            <h3 class="player-cert-name">Siswa KIK Hebat</h3>
+            <p class="cert-desc">Telah berhasil menyelesaikan studi kasus Kewirausahaan Digital</p>
+            <h5>"Digitalisasi Warung Bakso Pak Kumis"</h5>
+            <p class="cert-footer">Nilai Akhir: <strong>1250 XP</strong> | Lencana: <strong>Empathizer & Innovator</strong></p>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="btn-download-cert" class="btn btn-primary">Unduh Sertifikat (PDF) 📄</button>
+          <button id="btn-share" class="btn btn-secondary">Bagikan Pencapaian 📢</button>
+          <button id="btn-victory-reset" class="btn btn-secondary">Main Lagi 🔄</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- CONFIRM RESET DIALOG -->
+    <dialog id="dialog-reset-confirm" class="modal-dialog confirmation-dialog">
+      <div class="modal-header">
+        <h2>🔄 Konfirmasi Mulai Ulang</h2>
+      </div>
+      <div class="modal-body">
+        <p>Apakah Anda yakin ingin mengatur ulang semua kemajuan permainan, skor XP, dan lencana yang telah Anda kumpulkan?</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-reset-yes" class="btn btn-danger">Ya, Reset Game</button>
+        <button id="btn-reset-no" class="btn btn-secondary">Batal</button>
+      </div>
+    </dialog>
+
+  </div>
+
+  <!-- JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
