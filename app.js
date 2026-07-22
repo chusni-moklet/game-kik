@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
           // Scroll map to active card
           const activeCard = document.querySelector('.level-card.level-active');
           if (activeCard) {
-            activeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           }
           return;
         }
